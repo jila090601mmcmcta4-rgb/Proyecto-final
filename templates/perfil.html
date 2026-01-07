@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Completa tu perfil</h2>
+
+    <form method="POST">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+
+        <select name="rol">
+            <option>Alumno</option>
+            <option>Maestro</option>
+        </select>
+
+        <input type="text" name="ocupacion" placeholder="Grupo / Materia" required>
+        <button>Guardar</button>
+    </form>
+</div>
+
+</body>
+</html>

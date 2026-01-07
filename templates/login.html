@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoRecIclA - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h1>🌿 EcoRecIclA</h1>
+    <h2>Iniciar sesión</h2>
+
+    {% if mensaje %}
+    <div class="mensaje">{{ mensaje }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="email" name="correo" placeholder="Correo" required>
+        <input type="password" name="contraseña" placeholder="Contraseña" required>
+        <button>Entrar</button>
+    </form>
+
+    <p class="link">
+        ¿No tienes cuenta?
+        <a href="{{ url_for('registro') }}">Regístrate</a>
+    </p>
+</div>
+
+</body>
+</html>
