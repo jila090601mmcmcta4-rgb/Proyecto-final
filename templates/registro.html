@@ -2,21 +2,21 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>EcoRecIclA - Registro</title>
+    <title>EcoRecicla - Registro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
 <div class="card">
-    <h1>🌿 EcoRecIclA</h1>
-    <h2>Registro</h2>
+    <h1>🌿 EcoRecicla</h1>
+    <h2>Registro de usuario</h2>
 
     {% if mensaje %}
     <div class="mensaje">{{ mensaje }}</div>
     {% endif %}
 
     <form method="POST">
-        <input type="email" name="correo" placeholder="Correo" required>
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
         <input type="password" name="contraseña" placeholder="Contraseña" required>
         <button>Registrarme</button>
     </form>

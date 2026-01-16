@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar acción</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Editar acción ♻️</h2>
+
+    <form method="POST">
+        <select name="material" required>
+            <option selected>{{ accion[1] }}</option>
+            <option>Plástico</option>
+            <option>Papel</option>
+            <option>Cartón</option>
+            <option>Vidrio</option>
+        </select>
+
+        <input type="number" step="0.1" name="kilos" value="{{ accion[2] }}" required>
+
+        <button>Guardar cambios</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('acciones') }}">⬅ Volver</a>
+</div>
+
+</body>
+</html>

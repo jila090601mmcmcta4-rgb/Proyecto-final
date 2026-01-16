@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>EcoRecIclA - Login</title>
+    <title>EcoRecicla - Login</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
 <div class="card">
-    <h1>🌿 EcoRecIclA</h1>
+    <h1>🌿 EcoRecicla</h1>
     <h2>Iniciar sesión</h2>
 
     {% if mensaje %}
@@ -18,7 +18,7 @@
     <form method="POST">
         <input type="email" name="correo" placeholder="Correo" required>
         <input type="password" name="contraseña" placeholder="Contraseña" required>
-        <button>Entrar</button>
+        <button>Iniciar sesión</button>
     </form>
 
     <p class="link">

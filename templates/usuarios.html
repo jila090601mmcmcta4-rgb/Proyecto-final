@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Usuarios - EcoRecIclA</title>
+    <title>Usuarios - EcoRecicla</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
@@ -11,32 +11,21 @@
     <h2>Usuarios registrados</h2>
 
     <table>
-        <thead>
-            <tr>
-                <th>Correo</th>
-                <th>Nombre</th>
-                <th>Rol</th>
-                <th>Ocupación</th>
-                <th>Eliminar</th>
-            </tr>
-        </thead>
-        <tbody>
+        <tr>
+            <th>Correo</th>
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Ocupación</th>
+        </tr>
+
         {% for u in usuarios %}
-            <tr>
-                <td>{{ u[1] }}</td>
-                <td>{{ u[2] }}</td>
-                <td>{{ u[3] }}</td>
-                <td>{{ u[4] }}</td>
-                <td>
-                    <a class="btn-eliminar"
-                       href="{{ url_for('eliminar', id=u[0]) }}"
-                       onclick="return confirm('¿Eliminar este usuario?')">
-                        ❌
-                    </a>
-                </td>
-            </tr>
+        <tr>
+            <td>{{ u[1] }}</td>
+            <td>{{ u[2] }}</td>
+            <td>{{ u[3] }}</td>
+            <td>{{ u[4] }}</td>
+        </tr>
         {% endfor %}
-        </tbody>
     </table>
 
     <br>

@@ -1,70 +1,54 @@
 body {
-    background: #eaf7f1;
-    font-family: Arial;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+background: linear-gradient(#0ccda3, #c1fcd3);
+font-family: Arial;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
 }
 
 .card {
-    background: white;
-    padding: 30px;
-    border-radius: 22px;
-    width: 420px;
-    box-shadow: 0 0 30px rgba(0,128,96,.3);
-    text-align: center;
+background: white;
+padding: 30px;
+border-radius: 25px;
+width: 420px;
+box-shadow: 0 0 30px rgba(0,128,96,.4);
+text-align: center;
 }
 
 input, select, button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 12px;
-    border: 1px solid #b7e0d3;
+width: 100%;
+margin-top: 10px;
+padding: 12px;
+border-radius: 15px;
+border: 1px solid #b7e0d3;
 }
 
 button {
-    background: #6fc3a0;
-    color: white;
-    border: none;
-    cursor: pointer;
+background: #0ccda3;
+color: white;
+border: none;
+font-size: 16px;
+cursor: pointer;
 }
 
 button:hover {
-    background: #58a88a;
+background: #0aa88a;
 }
 
-.link {
-    margin-top: 15px;
-}
-
-.link a {
-    color: #4aa88a;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.mensaje {
-    background: #ffe6e6;
-    color: #b30000;
-    padding: 8px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
 table {
-    width: 100%;
-    border-collapse: collapse;
+width: 100%;
+margin-top: 15px;
+border-collapse: collapse;
 }
 
 th, td {
-    padding: 8px;
-    border-bottom: 1px solid #ccc;
-    text-align: center;
+padding: 8px;
+border-bottom: 1px solid #ddd;
 }
 
-.btn-eliminar {
-    color: red;
-    font-size: 18px;
-    text-decoration: none;
+a {
+color: #0ccda3;
+text-decoration: none;
+font-weight: bold;
 }

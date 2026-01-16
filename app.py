@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import (
     LoginManager, UserMixin,
     login_user, login_required,
@@ -72,7 +72,6 @@ def load_user(user_id):
 @app.route("/", methods=["GET", "POST"])
 def registro():
     mensaje = ""
-
     if request.method == "POST":
         correo = request.form["correo"]
         contraseña = request.form["contraseña"]
@@ -99,7 +98,6 @@ def registro():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     mensaje = ""
-
     if request.method == "POST":
         correo = request.form["correo"]
         contraseña = request.form["contraseña"]
@@ -168,14 +166,39 @@ def acciones():
         WHERE usuario_id=?
     """, (current_user.id,))
     acciones = cur.fetchall()
-
     con.close()
 
-    return render_template(
-        "acciones.html",
-        usuario=current_user,
-        acciones=acciones
-    )
+    return render_template("acciones.html", acciones=acciones, usuario=current_user)
+
+# ---------- EDITAR ACCIÓN ----------
+@app.route("/editar_accion/<int:id>", methods=["GET", "POST"])
+@login_required
+def editar_accion(id):
+    con = db()
+    cur = con.cursor()
+
+    if request.method == "POST":
+        material = request.form["material"]
+        kilos = request.form["kilos"]
+
+        cur.execute("""
+            UPDATE acciones
+            SET material=?, kilos=?
+            WHERE id=? AND usuario_id=?
+        """, (material, kilos, id, current_user.id))
+        con.commit()
+        con.close()
+        return redirect(url_for("acciones"))
+
+    cur.execute("""
+        SELECT id, material, kilos
+        FROM acciones
+        WHERE id=? AND usuario_id=?
+    """, (id, current_user.id))
+    accion = cur.fetchone()
+    con.close()
+
+    return render_template("editar_accion.html", accion=accion)
 
 # ---------- ELIMINAR ACCIÓN ----------
 @app.route("/eliminar_accion/<int:id>")
@@ -189,22 +212,7 @@ def eliminar_accion(id):
     )
     con.commit()
     con.close()
-
     return redirect(url_for("acciones"))
-
-# ---------- USUARIOS (ADMIN) ----------
-@app.route("/usuarios")
-@login_required
-def usuarios():
-    con = db()
-    cur = con.cursor()
-    cur.execute(
-        "SELECT id, correo, nombre, rol, ocupacion FROM usuarios"
-    )
-    usuarios = cur.fetchall()
-    con.close()
-
-    return render_template("usuarios.html", usuarios=usuarios)
 
 # ---------- LOGOUT ----------
 @app.route("/logout")

@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <title>Perfil - EcoRecicla</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
 <div class="card">
-    <h2>Completa tu perfil</h2>
+    <h2>Completa tu perfil 🌱</h2>
 
     <form method="POST">
         <input type="text" name="nombre" placeholder="Nombre completo" required>
 
-        <select name="rol">
+        <select name="rol" required>
+            <option value="">Selecciona tu rol</option>
             <option>Alumno</option>
             <option>Maestro</option>
         </select>
 
-        <input type="text" name="ocupacion" placeholder="Grupo / Materia" required>
-        <button>Guardar</button>
+        <select name="ocupacion" required>
+            <option value="">Turno</option>
+            <option>Matutino</option>
+            <option>Vespertino</option>
+        </select>
+
+        <input type="text" name="ocupacion" placeholder="Grupo o Materia" required>
+
+        <button>Guardar datos</button>
     </form>
 </div>
 

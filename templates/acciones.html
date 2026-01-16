@@ -1,57 +1,56 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Acciones - EcoRecIclA</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<meta charset="UTF-8">
+<title>Acciones</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
 <div class="card">
-    <h2>Acciones ecológicas 🌱</h2>
-    <p>{{ usuario.nombre }} ({{ usuario.rol }})</p>
+<h2>Acciones ecológicas 🌱</h2>
+<p>{{ usuario.nombre }} ({{ usuario.rol }})</p>
 
-    <form method="POST">
-        <select name="material" required>
-            <option value="">Material</option>
-            <option>Plástico</option>
-            <option>Papel</option>
-            <option>Cartón</option>
-            <option>Vidrio</option>
-        </select>
+<form method="POST">
+<select name="material" required>
+<option value="">Material</option>
+<option>Plástico</option>
+<option>Papel</option>
+<option>Cartón</option>
+<option>Vidrio</option>
+</select>
 
-        <input type="number" step="0.1" name="kilos" placeholder="Kilos reciclados" required>
-        <button>Registrar acción</button>
-    </form>
+<input type="number" step="0.1" name="kilos" placeholder="Kilos reciclados" required>
+<button>Registrar acción</button>
+</form>
 
-    <hr>
+<hr>
 
-    <h3>Mis acciones registradas</h3>
+<table>
+<tr>
+<th>Material</th>
+<th>Kilos</th>
+<th>Editar</th>
+<th>Eliminar</th>
+</tr>
 
-    <table>
-        <tr>
-            <th>Material</th>
-            <th>Kilos</th>
-            <th>Eliminar</th>
-        </tr>
+{% for a in acciones %}
+<tr>
+<td>{{ a[1] }}</td>
+<td>{{ a[2] }}</td>
+<td><a href="{{ url_for('editar_accion', id=a[0]) }}">✏️</a></td>
+<td>
+<a href="{{ url_for('eliminar_accion', id=a[0]) }}"
+onclick="return confirm('¿Eliminar esta acción?')">❌</a>
+</td>
+</tr>
+{% endfor %}
+</table>
 
-        {% for a in acciones %}
-        <tr>
-            <td>{{ a[1] }}</td>
-            <td>{{ a[2] }}</td>
-            <td>
-                <a href="{{ url_for('eliminar_accion', id=a[0]) }}"
-                   onclick="return confirm('¿Eliminar esta acción?')">
-                    ❌
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-
-    <br>
-    <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+<br>
+<a href="{{ url_for('logout') }}">Cerrar sesión</a>
 </div>
 
 </body>
 </html>
+
